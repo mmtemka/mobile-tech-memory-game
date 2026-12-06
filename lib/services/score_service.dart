@@ -22,6 +22,8 @@ class InMemoryScoreService implements ScoreService {
   Future<List<ScoreEntry>> topScores(String levelName, {int limit = 10}) async {
     final list = _scores.where((s) => s.levelName == levelName).toList()
       ..sort((a, b) {
+        final byScore = b.score.compareTo(a.score);
+        if (byScore != 0) return byScore;
         final byMoves = a.moves.compareTo(b.moves);
         return byMoves != 0 ? byMoves : a.seconds.compareTo(b.seconds);
       });
