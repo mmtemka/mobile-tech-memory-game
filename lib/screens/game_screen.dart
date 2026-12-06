@@ -7,8 +7,7 @@ import '../services/score_service.dart';
 import '../widgets/card_widget.dart';
 import 'result_screen.dart';
 
-/// Тоглоомын дэлгэц. (Purevtulga)
-/// Тоглолтыг LevelScreen дээр startGame-ээр эхлүүлсэн байх ёстой.
+/// Тоглоомын дэлгэц (Pause, Hint, Stats, Grid).
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
 
@@ -43,10 +42,12 @@ class _GameScreenState extends State<GameScreen> {
             moves: _game.moves,
             seconds: _game.seconds,
             playedAt: DateTime.now(),
+            score: _game.calculateScore(),
+            stars: _game.calculateStars(),
+            themeName: _game.theme.name,
           ),
         );
 
-    // Сүүлийн картын алга болох animation харагдахын тулд бага зэрэг хүлээнэ.
     Future<void>.delayed(const Duration(milliseconds: 500), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
@@ -58,9 +59,43 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_game.level.label)),
+      appBar: AppBar(
+        title: Text('${_game.theme.icon} ${_game.level.label}'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.lightbulb_outline),
+            tooltip: 'Тусламж (Hint)',
+            onPressed: () => _game.useHint(),
+          ),
+          IconButton(
+            icon: Icon(_game.isPaused ? Icons.play_arrow : Icons.pause),
+            tooltip: _game.isPaused ? 'Үргэлжлүүлэх' : 'Түр зогсоох',
+            onPressed: () => _game.togglePause(),
+          ),
+        ],
+      ),
       body: Consumer<GameProvider>(
         builder: (context, game, _) {
+          if (game.isPaused) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('⏸️', style: TextStyle(fontSize: 64)),
+                  const SizedBox(height: 16),
+                  Text('Тоглоом түр зогссон байна',
+                      style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    onPressed: () => game.togglePause(),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Үргэлжлүүлэх'),
+                  ),
+                ],
+              ),
+            );
+          }
+
           return Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -68,8 +103,15 @@ class _GameScreenState extends State<GameScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _Stat(icon: Icons.timer, text: formatSeconds(game.seconds)),
-                    _Stat(icon: Icons.touch_app, text: '${game.moves} алхам'),
+                    _Stat(
+                        icon: Icons.timer_outlined,
+                        text: formatSeconds(game.seconds)),
+                    _Stat(
+                        icon: Icons.touch_app_outlined,
+                        text: '${game.moves} алхам'),
+                    _Stat(
+                        icon: Icons.star_border_rounded,
+                        text: '${game.calculateScore()} оноо'),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -79,6 +121,7 @@ class _GameScreenState extends State<GameScreen> {
                       crossAxisCount: game.level.cols,
                       mainAxisSpacing: 8,
                       crossAxisSpacing: 8,
+                      childAspectRatio: 0.85,
                     ),
                     itemCount: game.cards.length,
                     itemBuilder: (context, i) => CardWidget(
@@ -106,9 +149,9 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon),
-        const SizedBox(width: 6),
-        Text(text, style: Theme.of(context).textTheme.titleMedium),
+        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 4),
+        Text(text, style: Theme.of(context).textTheme.titleSmall),
       ],
     );
   }
