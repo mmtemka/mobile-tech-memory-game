@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../logic/game_provider.dart';
 import '../models/memory_card.dart';
 
-/// Гоёмсог 3D эргэлттэй карт widget.
+/// Гоёмсог 3D эргэлттэй карт widget (Дэлгүүрээс авсан картын ар талын загвартай).
 class CardWidget extends StatelessWidget {
   const CardWidget({super.key, required this.card, required this.onTap});
 
@@ -13,6 +15,7 @@ class CardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final game = context.watch<GameProvider>();
     final isFlipped = card.isVisible;
 
     return AnimatedOpacity(
@@ -40,7 +43,7 @@ class CardWidget extends StatelessWidget {
                         alignment: Alignment.center,
                         child: _buildFront(scheme, card.symbol),
                       )
-                    : _buildBack(scheme),
+                    : _buildBack(scheme, game.activeCardBack),
               );
             },
           ),
@@ -49,18 +52,36 @@ class CardWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildBack(ColorScheme scheme) {
+  Widget _buildBack(ColorScheme scheme, String activeStyle) {
+    List<Color> gradientColors;
+    Border? border;
+    IconData iconData = Icons.psychology_outlined;
+
+    if (activeStyle == 'card_gold') {
+      gradientColors = [const Color(0xFFBF953F), const Color(0xFFFCF6BA), const Color(0xFFB38728)];
+      border = Border.all(color: const Color(0xFFFFD700), width: 2.5);
+      iconData = Icons.workspace_premium;
+    } else if (activeStyle == 'card_neon') {
+      gradientColors = [Colors.cyan, Colors.purpleAccent];
+      border = Border.all(color: Colors.cyanAccent, width: 2);
+      iconData = Icons.bolt;
+    } else {
+      gradientColors = [scheme.primary, scheme.primaryContainer];
+    }
+
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [scheme.primary, scheme.primaryContainer],
+          colors: gradientColors,
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
+        border: border,
         boxShadow: [
           BoxShadow(
-            color: scheme.primary.withOpacity(0.3),
+            color: (activeStyle == 'card_gold' ? Colors.amber : scheme.primary)
+                .withOpacity(0.4),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -68,8 +89,8 @@ class CardWidget extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Icon(
-        Icons.psychology_outlined,
-        color: scheme.onPrimary,
+        iconData,
+        color: Colors.white,
         size: 32,
       ),
     );

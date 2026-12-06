@@ -31,6 +31,10 @@ class GameProvider extends ChangeNotifier {
   bool _isWon = false;
   bool _isPaused = false;
   bool _isHinting = false;
+  int _hintsLeft = 3;
+  int _playerCoins = 1000; // Анхны эхлэх оноо
+  final Set<String> _unlockedItemIds = {}; // Анх ямар ч бараа нээгдээгүй байна
+  String _activeCardBack = 'card_standard'; // Энгийн ар тал анхдагч
   Timer? _timer;
   bool _disposed = false;
   int _round = 0;
@@ -45,6 +49,30 @@ class GameProvider extends ChangeNotifier {
   bool get isWon => _isWon;
   bool get isPaused => _isPaused;
   bool get isHinting => _isHinting;
+  int get hintsLeft => _hintsLeft;
+  int get playerCoins => _playerCoins;
+  String get activeCardBack => _activeCardBack;
+  Set<String> get unlockedItemIds => UnmodifiableSetView(_unlockedItemIds);
+
+  bool isUnlocked(String itemId) => _unlockedItemIds.contains(itemId);
+
+  bool buyItem(String itemId, int price) {
+    if (_playerCoins >= price && !_unlockedItemIds.contains(itemId)) {
+      _playerCoins -= price;
+      _unlockedItemIds.add(itemId);
+      _activeCardBack = itemId; // Автоматаар сонгоно
+      _notify();
+      return true;
+    }
+    return false;
+  }
+
+  void equipItem(String itemId) {
+    if (_unlockedItemIds.contains(itemId)) {
+      _activeCardBack = itemId;
+      _notify();
+    }
+  }
 
   /// Тоглоомын сэдэв солих
   void setTheme(GameTheme theme) {
@@ -67,6 +95,7 @@ class GameProvider extends ChangeNotifier {
     }
     _moves = 0;
     _seconds = 0;
+    _hintsLeft = 3;
     _isChecking = false;
     _isWon = false;
     _isPaused = false;
@@ -104,7 +133,8 @@ class GameProvider extends ChangeNotifier {
 
   /// 1.5 секундын турш бүх картыг харуулах Тусламж (Hint)
   Future<void> useHint() async {
-    if (_isWon || _isChecking || _isPaused || _isHinting) return;
+    if (_isWon || _isChecking || _isPaused || _isHinting || _hintsLeft <= 0) return;
+    _hintsLeft--;
     _isHinting = true;
     for (final c in _cards) {
       if (!c.isMatched) c.isHintRevealed = true;
@@ -161,6 +191,7 @@ class GameProvider extends ChangeNotifier {
 
     if (_cards.every((c) => c.isMatched)) {
       _isWon = true;
+      _playerCoins += calculateScore();
       _timer?.cancel();
       _timer = null;
     }

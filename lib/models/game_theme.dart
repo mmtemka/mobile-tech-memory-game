@@ -14,61 +14,63 @@ class GameTheme {
   final String description;
   final List<String> symbols;
 
-  /// Мобайл ба Технологийн сэдэв (Төслийн үндсэн сэдэв)
+  /// Mobile & Tech Theme (Default)
   static const mobileTech = GameTheme(
     id: 'tech',
     name: 'Mobile Tech',
     icon: '💻',
     description: 'Flutter, Android, Gadgets & Code',
     symbols: [
-      '📱', // Утас
-      '💻', // Зөөврийн компьютер
-      '🤖', // Android / Робот
-      '⚡', // Dart / Хурд
-      '🚀', // Release / Гаралт
-      '🐛', // Debug / Bug
-      '💾', // Санах ой / Database
-      '🌐', // Вэб / Cloud
-      '📡', // Сүлжээ / API
-      '🎮', // Game Dev
-      '💡', // Оюун ухаан / AI
-      '🔥', // Firebase
+      '📱', '💻', '🤖', '⚡', '🚀', '🐛',
+      '💾', '🌐', '📡', '🎮', '💡', '🔥',
     ],
   );
 
-  /// Амьтдын сэдэв
+  /// Animals Theme
   static const animals = GameTheme(
     id: 'animals',
-    name: 'Амьтад',
+    name: 'Animals',
     icon: '🐶',
-    description: 'Хөөрхөн амьтдын дүрстэй',
+    description: 'Cute animals and creatures',
     symbols: [
       '🐶', '🐱', '🐭', '🐹', '🐰', '🦊',
       '🐻', '🐼', '🐨', '🐯', '🦁', '🐸',
     ],
   );
 
-  /// Хоол ба Амттан
+  /// Food & Fruits Theme
   static const food = GameTheme(
     id: 'food',
-    name: 'Хоол & Жимс',
+    name: 'Food & Sweets',
     icon: '🍕',
-    description: 'Амттай хоол, амттан, жимс',
+    description: 'Delicious food, snacks, and fruits',
     symbols: [
       '🍕', '🍔', '🍟', '🍩', '🍦', '🍓',
       '🥑', '🍉', '🍿', '🍣', '🥞', '🥐',
     ],
   );
 
-  /// Спорт & Тоглоом
+  /// Gaming & Sports Theme
   static const gaming = GameTheme(
     id: 'gaming',
-    name: 'Тоглоом & Спорт',
+    name: 'Gaming & Sports',
     icon: '🎮',
-    description: 'Спорт, видео тоглоомын дүрсүүд',
+    description: 'Sports, arcade, and video games',
     symbols: [
       '⚽', '🏀', '🎾', '🎳', '🎯', '🎲',
       '🧩', '🏆', '🥇', '👾', '🕹️', '🎸',
+    ],
+  );
+
+  /// Space Theme
+  static const space = GameTheme(
+    id: 'space',
+    name: 'Outer Space',
+    icon: '🚀',
+    description: 'Galaxies, planets, and rockets',
+    symbols: [
+      '🚀', '🛸', '🛰️', '🌍', '🌕', '⭐',
+      '☄️', '🌌', '👽', '🪐', '🔭', '☀️',
     ],
   );
 
@@ -77,5 +79,6 @@ class GameTheme {
     animals,
     food,
     gaming,
+    space,
   ];
 }

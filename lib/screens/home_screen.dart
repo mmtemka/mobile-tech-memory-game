@@ -6,8 +6,9 @@ import '../models/game_theme.dart';
 import '../widgets/app_background.dart';
 import 'leaderboard_screen.dart';
 import 'level_screen.dart';
+import 'shop_screen.dart';
 
-/// Нүүр дэлгэц (Сэдэв сонгох, тоглох, тэргүүлэгчид).
+/// Нүүр дэлгэц (Сэдэв сонгох, тоглох, тэргүүлэгчид, дэлгүүр).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -92,18 +93,38 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: OutlinedButton.icon(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                            builder: (_) => const LeaderboardScreen()),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 48,
+                          child: OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                  builder: (_) => const ShopScreen()),
+                            ),
+                            icon: const Icon(Icons.storefront_rounded),
+                            label: const Text('Дэлгүүр',
+                                style: TextStyle(fontSize: 15)),
+                          ),
+                        ),
                       ),
-                      icon: const Icon(Icons.leaderboard_rounded),
-                      label: const Text('Тэргүүлэгчид',
-                          style: TextStyle(fontSize: 16)),
-                    ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: SizedBox(
+                          height: 48,
+                          child: OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                  builder: (_) => const LeaderboardScreen()),
+                            ),
+                            icon: const Icon(Icons.leaderboard_rounded),
+                            label: const Text('Тэргүүлэгчид',
+                                style: TextStyle(fontSize: 15)),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

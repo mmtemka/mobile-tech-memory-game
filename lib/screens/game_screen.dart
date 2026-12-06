@@ -68,15 +68,23 @@ class _GameScreenState extends State<GameScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           actions: [
-            IconButton(
-              icon: const Icon(Icons.lightbulb_outline),
-              tooltip: 'Тусламж (Hint)',
-              onPressed: () => _game.useHint(),
+            Consumer<GameProvider>(
+              builder: (context, game, _) => TextButton.icon(
+                onPressed: game.hintsLeft > 0 ? () => game.useHint() : null,
+                icon: const Icon(Icons.lightbulb_outline, color: Colors.amber),
+                label: Text('${game.hintsLeft}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    )),
+              ),
             ),
-            IconButton(
-              icon: Icon(_game.isPaused ? Icons.play_arrow : Icons.pause),
-              tooltip: _game.isPaused ? 'Үргэлжлүүлэх' : 'Түр зогсоох',
-              onPressed: () => _game.togglePause(),
+            Consumer<GameProvider>(
+              builder: (context, game, _) => IconButton(
+                icon: Icon(game.isPaused ? Icons.play_arrow : Icons.pause),
+                tooltip: game.isPaused ? 'Үргэлжлүүлэх' : 'Түр зогсоох',
+                onPressed: () => game.togglePause(),
+              ),
             ),
           ],
         ),
