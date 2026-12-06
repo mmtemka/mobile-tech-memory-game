@@ -22,6 +22,7 @@ class GameProvider extends ChangeNotifier {
 
   GameLevel _level = GameLevel.medium;
   GameTheme _theme = GameTheme.mobileTech;
+  String _playerName = 'Temka';
   List<MemoryCard> _cards = [];
   final List<int> _selected = [];
   int _moves = 0;
@@ -36,6 +37,7 @@ class GameProvider extends ChangeNotifier {
 
   GameLevel get level => _level;
   GameTheme get theme => _theme;
+  String get playerName => _playerName;
   UnmodifiableListView<MemoryCard> get cards => UnmodifiableListView(_cards);
   int get moves => _moves;
   int get seconds => _seconds;
@@ -51,7 +53,7 @@ class GameProvider extends ChangeNotifier {
   }
 
   /// Шинэ тоглолт эхлүүлнэ: карт хольж, тоолуурыг тэглэнэ.
-  void startGame(GameLevel level, {GameTheme? customTheme}) {
+  void startGame(GameLevel level, {GameTheme? customTheme, String? playerName}) {
     _round++;
     _timer?.cancel();
     _timer = null;
@@ -59,6 +61,9 @@ class GameProvider extends ChangeNotifier {
     _level = level;
     if (customTheme != null) {
       _theme = customTheme;
+    }
+    if (playerName != null) {
+      _playerName = playerName;
     }
     _moves = 0;
     _seconds = 0;

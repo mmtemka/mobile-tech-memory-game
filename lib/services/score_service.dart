@@ -1,14 +1,10 @@
 import '../models/score_entry.dart';
 
 /// Оноо хадгалах/унших интерфейс. (Purevtulga)
-///
-/// Одоо [InMemoryScoreService] ашиглана (апп хаагдвал арилна).
-/// Firebase холбохдоо docs/firebase/ хавтсан дахь жишээгээр
-/// FirestoreScoreService бичээд main.dart-д солино. Дэлгэцүүд өөрчлөгдөхгүй.
 abstract class ScoreService {
   Future<void> saveScore(ScoreEntry entry);
 
-  /// Түвшин тус бүрийн шилдэг үр дүн (цөөн алхам, дараа нь богино хугацаа).
+  /// Түвшин тус бүрийн шилдэг үр дүн (оноогоор эрэмбэлэгдэнэ).
   Future<List<ScoreEntry>> topScores(String levelName, {int limit = 10});
 }
 

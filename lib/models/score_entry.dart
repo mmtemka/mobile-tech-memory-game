@@ -8,6 +8,7 @@ class ScoreEntry {
     this.score = 0,
     this.stars = 1,
     this.themeName = 'Mobile Tech',
+    this.playerName = 'Player',
   });
 
   final String levelName;
@@ -17,6 +18,7 @@ class ScoreEntry {
   final int score;
   final int stars; // 1-3 од
   final String themeName;
+  final String playerName;
 
   Map<String, dynamic> toMap() => {
         'levelName': levelName,
@@ -26,6 +28,7 @@ class ScoreEntry {
         'score': score,
         'stars': stars,
         'themeName': themeName,
+        'playerName': playerName,
       };
 
   factory ScoreEntry.fromMap(Map<String, dynamic> map) => ScoreEntry(
@@ -36,6 +39,7 @@ class ScoreEntry {
         score: (map['score'] as int?) ?? 0,
         stars: (map['stars'] as int?) ?? 1,
         themeName: (map['themeName'] as String?) ?? 'Mobile Tech',
+        playerName: (map['playerName'] as String?) ?? 'Player',
       );
 }
 
